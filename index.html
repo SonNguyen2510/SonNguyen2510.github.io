@@ -4,109 +4,140 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nguyen Hong Son · Computer Vision</title>
-<meta name="description" content="Nguyen Hong Son — computer vision researcher working on 2D and 3D visual perception and real-time models for robots and edge devices.">
+<meta name="description" content="Nguyen Hong Son — computer vision researcher working on 2D and 3D visual perception for robots and autonomous systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ffffff; --ink:#1c2430; --muted:#5b6676; --line:#e3e7ed; --soft:#f4f6f9;
-  --accent:#1f3864; --link:#0b5cad; --tag:#e8eef8;
+  --bg:#f7f8fb; --card:#ffffff; --ink:#18202c; --muted:#5a6578; --line:#e4e8ef; --soft:#eef2f8;
+  --accent:#1f3864; --accent2:#2d5aa8; --chip:#e9eef8; --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.06);
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#12161c; --ink:#e6eaf0; --muted:#9aa5b5; --line:#2a3240; --soft:#1a2029;
-  --accent:#a9c2ee; --link:#80b6f2; --tag:#22304a;
+  --bg:#0f1318; --card:#161c24; --ink:#e7ebf1; --muted:#9aa6b8; --line:#26303d; --soft:#1c2430;
+  --accent:#a8c1f0; --accent2:#7fa6ec; --chip:#1f2a3b; --shadow:none;
 }}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
-a{color:var(--link);text-decoration:none} a:hover{text-decoration:underline}
-.wrap{max-width:940px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:18px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
-nav b{color:var(--accent);margin-right:auto}
-nav a{color:var(--muted);font-size:14.5px}
-header{display:grid;grid-template-columns:170px 1fr;gap:32px;align-items:center;padding:44px 0 28px}
-.avatar{width:170px;height:170px;border-radius:50%;object-fit:cover;background:var(--soft);border:1px solid var(--line)}
-.initials{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;background:var(--tag);color:var(--accent);font-size:52px;font-weight:700}
-h1{font-size:34px;line-height:1.2;margin:0 0 4px;color:var(--accent)}
-.role{color:var(--muted);margin:0 0 14px}
-.bio p{margin:0 0 10px}
-.contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.contact a{border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:14px;color:var(--ink)}
-.contact a:hover{background:var(--soft);text-decoration:none}
-.contact a.primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
-.note{background:var(--soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;margin:6px 0 0}
-section{padding:26px 0;border-top:1px solid var(--line)}
-h2{font-size:21px;margin:0 0 16px;color:var(--accent)}
-h4.group{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 0 4px}
-h4.group:first-of-type{margin-top:0}
-.interests{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.interests div{background:var(--soft);border-radius:10px;padding:14px 16px}
-.interests h3{margin:0 0 6px;font-size:16px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+svg.i{width:18px;height:18px;fill:currentColor;flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px;overflow-x:auto;white-space:nowrap}
+nav .brand{font-weight:700;color:var(--ink);margin-right:auto;letter-spacing:-.01em}
+nav a{color:var(--muted);font-size:14.5px;font-weight:500}
+nav a:hover{color:var(--ink);text-decoration:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center;padding:56px 0 44px}
+.photo{width:200px;height:200px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px var(--card),0 0 0 7px var(--line),var(--shadow)}
+.initials{width:200px;height:200px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--accent);font-size:60px;font-weight:700}
+h1{font-size:40px;line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+.role{color:var(--accent2);font-weight:600;margin:0 0 14px}
+.bio{margin:0 0 16px;color:var(--muted);max-width:620px}
+.open{display:inline-flex;align-items:center;gap:8px;background:var(--chip);color:var(--accent);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;margin-bottom:18px}
+.open::before{content:"";width:8px;height:8px;border-radius:50%;background:#22a06b;box-shadow:0 0 0 3px rgba(34,160,107,.2)}
+.social{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.social a.ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:var(--shadow);transition:transform .15s,color .15s,border-color .15s}
+.social a.ic:hover{transform:translateY(-2px);color:var(--accent2);border-color:var(--accent2);text-decoration:none}
+.social a.ic svg{width:19px;height:19px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:99px;background:var(--accent);color:var(--bg);font-weight:600;font-size:14.5px;box-shadow:var(--shadow)}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.btn svg{width:17px;height:17px}
+
+/* sections */
+section{padding:34px 0}
+h2{display:flex;align-items:center;gap:10px;font-size:22px;margin:0 0 18px;letter-spacing:-.01em}
+h2::after{content:"";flex:1;height:1px;background:var(--line);margin-left:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.interests{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.interests .card{padding:18px 20px}
+.interests .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);margin-bottom:6px}
+.interests h3{margin:0 0 6px;font-size:17px}
 .interests p{margin:0;color:var(--muted);font-size:14.5px}
-.pub{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
-.pub:last-child{border-bottom:0}
-.thumb{display:block;width:200px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--soft);position:relative;border:1px solid var(--line)}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block;position:relative}
-.thumb .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:8px}
-.thumb.play::after{content:"▶";position:absolute;right:8px;bottom:6px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:12px;display:grid;place-items:center}
+
+/* publications */
+.group{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+.group:first-of-type{margin-top:0}
+.pub{display:grid;grid-template-columns:210px 1fr;gap:22px;padding:16px;margin-bottom:12px}
+.thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,var(--chip),var(--soft));border:1px solid var(--line)}
+.thumb img{position:relative;width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--accent);font-weight:700;font-size:15px;text-align:center;padding:10px;opacity:.8}
+.thumb.play::after{content:"";position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/16px no-repeat}
 .pub h3{margin:0 0 4px;font-size:16.5px;line-height:1.4}
 .authors{margin:0;font-size:14.5px;color:var(--muted)}
-.authors b{color:var(--ink)}
-.venue{margin:2px 0 6px;font-size:14.5px;font-style:italic}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags a{background:var(--tag);color:var(--accent);border-radius:5px;padding:1px 10px;font-size:13.5px;font-weight:600}
-.badge{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px;font-style:normal}
-.hl{margin:6px 0 0;font-size:14.5px}
-.job{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.job:last-child{border-bottom:0}
-.job .when{color:var(--muted);font-size:14.5px}
-.job h3{margin:0;font-size:16.5px}
-.job .where{margin:0 0 6px;color:var(--muted);font-size:14.5px}
-.job ul{margin:0;padding-left:18px}
-.job li{margin:3px 0;font-size:15px}
-.job li b{font-weight:600}
-.skills{display:grid;grid-template-columns:190px 1fr;gap:6px 16px;margin:0}
-.skills dt{font-weight:600}
-.skills dd{margin:0;color:var(--muted)}
-.plain{margin:0;padding-left:18px}
-.plain li{margin:4px 0}
-footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
-@media (max-width:720px){
-  header{grid-template-columns:1fr;gap:18px;padding-top:28px}
-  .avatar,.initials{width:120px;height:120px;font-size:38px}
+.authors b{color:var(--ink);font-weight:600}
+.venue{margin:4px 0 10px;font-size:14.5px;font-weight:500;color:var(--accent)}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--accent2);background:var(--chip);border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:3px 11px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.links a:hover{border-color:var(--accent2);color:var(--accent2);text-decoration:none}
+.links svg{width:15px;height:15px}
+.hl{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.hl b{color:var(--ink)}
+
+/* timeline */
+.tl{position:relative;margin:0;padding:0;list-style:none}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl>li{position:relative;padding:0 0 22px 34px}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--accent2)}
+.tl .head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.tl h3{margin:0;font-size:16.5px}
+.tl .when{color:var(--muted);font-size:14px;font-weight:500;white-space:nowrap}
+.tl .where{margin:2px 0 6px;color:var(--muted);font-size:14.5px}
+.tl ul{margin:6px 0 0;padding-left:18px}
+.tl ul li{margin:4px 0;font-size:15px}
+
+/* skills & awards */
+.skills{display:grid;gap:14px}
+.skills .row{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:start}
+.skills .k{font-weight:600;padding-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{background:var(--chip);color:var(--ink);border-radius:7px;padding:3px 10px;font-size:13.5px}
+.awards{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.awards li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:14px 18px}
+.awards svg{width:22px;height:22px;fill:var(--accent2)}
+.awards .yr{color:var(--muted);font-size:14px;font-weight:500}
+footer{padding:30px 0 46px;color:var(--muted);font-size:14px;text-align:center}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:22px;padding-top:34px}
+  .photo,.initials{width:140px;height:140px;font-size:44px}
+  h1{font-size:32px}
   .interests{grid-template-columns:1fr}
   .pub{grid-template-columns:1fr}
-  .thumb{width:100%}
-  .job{grid-template-columns:1fr;gap:2px}
-  .skills{grid-template-columns:1fr}
-  .skills dd{margin-bottom:8px}
-  h1{font-size:28px}
+  .skills .row{grid-template-columns:1fr;gap:6px}
+  .awards li{grid-template-columns:24px 1fr}
+  .awards .yr{grid-column:2}
 }
-@media print{nav{display:none}.pub,.job{break-inside:avoid}}
+@media print{nav{display:none}.card{box-shadow:none}.pub,.tl>li{break-inside:avoid}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <b>Nguyen Hong Son</b>
-  <a href="#about">About</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="cv.pdf">CV</a>
+  <a class="brand" href="#top">Nguyen Hong Son</a>
+  <a href="#research">Research</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="cv.pdf">CV</a>
 </div></nav>
 
-<main class="wrap">
-<header id="about">
+<main class="wrap" id="top">
+<header class="hero">
   <div>
-    <!-- To show a photo: add photo.jpg to this repository. Until then the initials are shown. -->
-    <img class="avatar" src="photo.jpg" alt="Nguyen Hong Son" onerror="this.outerHTML='<div class=&quot;initials&quot; aria-hidden=&quot;true&quot;>HS</div>'">
+    <img class="photo" src="photo.jpg" alt="Nguyen Hong Son" onerror="this.outerHTML='<div class=&quot;initials&quot; aria-hidden=&quot;true&quot;>HS</div>'">
   </div>
-  <div class="bio">
+  <div>
     <h1>Nguyen Hong Son</h1>
-    <p class="role">Computer Vision Researcher · 2D &amp; 3D Visual Perception · Robotics Perception</p>
-    <p>I build visual perception for robots and autonomous systems that is robust in crowded, dynamic scenes and fast enough to run on real hardware. M.S. in Computer Science from <b>Korea University</b>; 8 publications, 4 as first author.</p>
-    <p class="note">I am applying for <b>PhD positions in computer vision and robotics perception</b>. Feel free to reach out.</p>
-    <div class="contact">
-      <a class="primary" href="cv.pdf">Download CV</a>
-      <a href="mailto:nguyenhongson303@gmail.com">✉ nguyenhongson303@gmail.com</a>
-      <a href="https://scholar.google.com/citations?user=T9Zx5_MAAAAJ">Google Scholar</a>
-      <a href="https://github.com/SonNguyen2510">GitHub</a>
-      <a href="https://www.linkedin.com/in/sonnguyen-ku/">LinkedIn</a>
+    <p class="role">Computer Vision Researcher · 2D &amp; 3D Perception for Robotics</p>
+    <p class="bio">I build visual perception for robots and autonomous systems that stays robust in crowded, dynamic scenes and runs in real time on real hardware. M.S. in Computer Science from Korea University, with 8 publications (4 as first author).</p>
+    <div class="open">Applying for PhD positions in computer vision &amp; robotics</div>
+    <div class="social">
+      <a class="btn" href="cv.pdf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg> Download CV</a>
+      <a class="ic" href="mailto:nguyenhongson303@gmail.com" title="Email: nguyenhongson303@gmail.com" aria-label="Email"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+      <a class="ic" href="https://scholar.google.com/citations?user=T9Zx5_MAAAAJ" title="Google Scholar" aria-label="Google Scholar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
+      <a class="ic" href="https://github.com/SonNguyen2510" title="GitHub" aria-label="GitHub"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+      <a class="ic" href="https://www.linkedin.com/in/sonnguyen-ku/" title="LinkedIn" aria-label="LinkedIn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
     </div>
   </div>
 </header>
@@ -114,171 +145,157 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px;border-top:1px so
 <section id="research">
   <h2>Research interests</h2>
   <div class="interests">
-    <div><h3>2D perception</h3><p>Object detection, segmentation, pose estimation, multi-object tracking, optical flow and depth estimation.</p></div>
-    <div><h3>3D vision</h3><p>3D detection, 3D human pose and shape, scene reconstruction, SLAM and point-cloud understanding for robotics.</p></div>
-    <div><h3>Real-time deployment</h3><p>Efficient models and on-device inference on mobile and edge hardware (ONNX, TensorFlow Lite, Qualcomm QNN).</p></div>
+    <div class="card"><span class="tag">2D</span><h3>Visual perception</h3><p>Object detection, segmentation, pose estimation, multi-object tracking, optical flow and depth estimation.</p></div>
+    <div class="card"><span class="tag">3D</span><h3>3D vision for robotics</h3><p>3D detection, 3D human pose and shape, scene reconstruction, SLAM and point-cloud understanding.</p></div>
+    <div class="card"><span class="tag">Real-time</span><h3>Efficient deployment</h3><p>Fast models and on-device inference on mobile and edge hardware (ONNX, TensorFlow Lite, Qualcomm QNN).</p></div>
   </div>
 </section>
 
 <section id="publications">
   <h2>Publications</h2>
 
-  <h4 class="group">Journal articles</h4>
-  <div class="pub">
-    <a class="thumb play" href="https://www.youtube.com/watch?v=6CT28Q_SnZ8"><span class="ph">Mixed-reality interaction demo</span><img src="https://img.youtube.com/vi/6CT28Q_SnZ8/hqdefault.jpg" alt="Full-body interaction demo video" loading="lazy" onerror="this.remove()"></a>
+  <div class="group">Journal articles</div>
+  <article class="pub card">
+    <a class="thumb play" href="https://www.youtube.com/watch?v=6CT28Q_SnZ8" aria-label="Demo video"><span class="ph">CAVW 2025</span><img src="https://img.youtube.com/vi/6CT28Q_SnZ8/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></a>
     <div>
       <h3>Interaction With Virtual Objects Using Human Pose and Shape Estimation</h3>
       <p class="authors"><b>Hong Son Nguyen</b>, DaEun Cheong, Andrew Chalmers, Myoung Gon Kim, Taehyun Rhee, JungHyun Han</p>
-      <p class="venue">Computer Animation and Virtual Worlds, 36(3), e70046, 2025 (presented at CASA 2025)</p>
-      <div class="tags"><a href="https://doi.org/10.1002/cav.70046">Paper</a><a href="https://www.youtube.com/watch?v=6CT28Q_SnZ8">Demo</a></div>
+      <p class="venue">Computer Animation and Virtual Worlds, 36(3), 2025 · CASA 2025</p>
+      <div class="links"><a href="https://doi.org/10.1002/cav.70046"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg> Paper</a><a href="https://www.youtube.com/watch?v=6CT28Q_SnZ8"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 16.5l6-4.5-6-4.5v9zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg> Video</a></div>
     </div>
-  </div>
-  <div class="pub">
-    <a class="thumb play" href="https://youtu.be/7wZ7EcVKD8c"><span class="ph">ConvNeXtPose demo</span><img src="https://img.youtube.com/vi/7wZ7EcVKD8c/hqdefault.jpg" alt="ConvNeXtPose demo video" loading="lazy" onerror="this.remove()"></a>
+  </article>
+  <article class="pub card">
+    <a class="thumb play" href="https://youtu.be/7wZ7EcVKD8c" aria-label="Demo video"><span class="ph">ConvNeXtPose</span><img src="https://img.youtube.com/vi/7wZ7EcVKD8c/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></a>
     <div>
       <h3>ConvNeXtPose: A Fast Accurate Method for 3D Human Pose Estimation and Its AR Fitness Application in Mobile Devices</h3>
       <p class="authors"><b>Hong Son Nguyen</b>, Myoung Gon Kim, Changbin Im, Sanghoon Han, JungHyun Han</p>
-      <p class="venue">IEEE Access, 11, pp. 117393–117402, 2023</p>
-      <div class="tags"><a href="https://doi.org/10.1109/ACCESS.2023.3326343">Paper</a><a href="https://github.com/medialab-ku/ConvNeXtPose">Code</a><a href="https://youtu.be/7wZ7EcVKD8c">Demo</a></div>
-      <p class="hl">49.8 mm MPJPE on Human3.6M at 4.3 GFLOPs (~3× fewer FLOPs than methods of similar accuracy); 28–34 FPS on iPad Pro.</p>
+      <p class="venue">IEEE Access, vol. 11, 2023</p>
+      <div class="links"><a href="https://doi.org/10.1109/ACCESS.2023.3326343"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg> Paper</a><a href="https://github.com/medialab-ku/ConvNeXtPose"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> Code</a><a href="https://youtu.be/7wZ7EcVKD8c"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 16.5l6-4.5-6-4.5v9zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg> Video</a></div>
+      <p class="hl"><b>49.8 mm</b> MPJPE on Human3.6M at <b>4.3 GFLOPs</b> (~3× fewer FLOPs than methods of similar accuracy); <b>28–34 FPS</b> on iPad Pro.</p>
     </div>
-  </div>
+  </article>
 
-  <h4 class="group">Conference papers</h4>
-  <div class="pub">
+  <div class="group">Conference papers</div>
+  <article class="pub card">
     <span class="thumb"><span class="ph">EuroXR 2024</span></span>
     <div>
       <h3>A Simple but Effective AR Framework for Human-Object Interaction</h3>
       <p class="authors"><b>Hong Son Nguyen</b>, Andrew Chalmers, DaEun Cheong, Myoung Gon Kim, Taehyun Rhee, JungHyun Han</p>
       <p class="venue">EuroXR 2024, Athens, Greece</p>
-      <div class="tags"><a href="https://doi.org/10.32040/2242-122X.2024.T432">Paper</a></div>
+      <div class="links"><a href="https://doi.org/10.32040/2242-122X.2024.T432"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg> Paper</a></div>
     </div>
-  </div>
-  <div class="pub">
-    <a class="thumb play" href="https://youtu.be/hjqA9w23MGc"><span class="ph">Violence detection demo</span><img src="https://img.youtube.com/vi/hjqA9w23MGc/hqdefault.jpg" alt="Violence detection demo video" loading="lazy" onerror="this.remove()"></a>
+  </article>
+  <article class="pub card">
+    <a class="thumb play" href="https://youtu.be/hjqA9w23MGc" aria-label="Demo video"><span class="ph">ICCE 2022</span><img src="https://img.youtube.com/vi/hjqA9w23MGc/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></a>
     <div>
       <h3>Violence Detection Using Feature Fusion of Optical Flow and 3D CNN on AICS-Violence Dataset</h3>
       <p class="authors">Cuong Vo-Le, Hung Sy Vo, Thien Duy Vu, <b>Nguyen Hong Son</b></p>
-      <p class="venue">IEEE International Conference on Communications and Electronics (ICCE) 2022, pp. 395–399</p>
-      <div class="tags"><a href="https://doi.org/10.1109/ICCE55644.2022.9852065">Paper</a><a href="https://youtu.be/hjqA9w23MGc">Demo</a></div>
-      <p class="hl">Introduced the AICS-Violence dataset (7,576 clips); &gt;95% accuracy.</p>
+      <p class="venue">IEEE Int. Conf. on Communications and Electronics (ICCE) 2022</p>
+      <div class="links"><a href="https://doi.org/10.1109/ICCE55644.2022.9852065"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg> Paper</a><a href="https://youtu.be/hjqA9w23MGc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 16.5l6-4.5-6-4.5v9zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg> Video</a></div>
+      <p class="hl">Introduced the AICS-Violence dataset (<b>7,576</b> clips); <b>&gt;95%</b> accuracy.</p>
     </div>
-  </div>
-  <div class="pub">
-    <a class="thumb play" href="https://youtu.be/QY9c89Khfc0"><span class="ph">Object size measurement demo</span><img src="https://img.youtube.com/vi/QY9c89Khfc0/hqdefault.jpg" alt="Object size measurement demo video" loading="lazy" onerror="this.remove()"></a>
+  </article>
+  <article class="pub card">
+    <a class="thumb play" href="https://youtu.be/QY9c89Khfc0" aria-label="Demo video"><span class="ph">ICCE 2020</span><img src="https://img.youtube.com/vi/QY9c89Khfc0/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></a>
     <div>
       <h3>Automatic Method for Measuring Object Size Using 3D Camera</h3>
       <p class="authors">Cuong Vo-Le, Pham Van Muoi, <b>Nguyen Hong Son</b>, Nguyen Van San, V. K. Duong, N. T. Huyen</p>
-      <p class="venue">IEEE ICCE 2020, pp. 365–369 (published 2021)</p>
-      <div class="tags"><a href="https://doi.org/10.1109/ICCE48956.2021.9352115">Paper</a><a href="https://youtu.be/QY9c89Khfc0">Demo</a></div>
+      <p class="venue">IEEE ICCE 2020</p>
+      <div class="links"><a href="https://doi.org/10.1109/ICCE48956.2021.9352115"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg> Paper</a><a href="https://youtu.be/QY9c89Khfc0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 16.5l6-4.5-6-4.5v9zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg> Video</a></div>
     </div>
-  </div>
-  <div class="pub">
-    <span class="thumb"><span class="ph">IEEE ICCE 2020</span></span>
+  </article>
+  <article class="pub card">
+    <span class="thumb"><span class="ph">ICCE 2020</span></span>
     <div>
       <h3>Breast Cancer Detection from Histopathological Biopsy Images Using Transfer Learning</h3>
       <p class="authors">Cuong Vo-Le, <b>Nguyen Hong Son</b>, Pham Van Muoi, N. H. Phuong</p>
-      <p class="venue">IEEE ICCE 2020 (published 2021)</p>
-      <div class="tags"><a href="https://doi.org/10.1109/ICCE48956.2021.9352069">Paper</a></div>
+      <p class="venue">IEEE ICCE 2020</p>
+      <div class="links"><a href="https://doi.org/10.1109/ICCE48956.2021.9352069"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg> Paper</a></div>
     </div>
-  </div>
+  </article>
 
-  <h4 class="group">Posters and live demos</h4>
-  <div class="pub">
+  <div class="group">Posters &amp; live demos</div>
+  <article class="pub card">
     <span class="thumb"><span class="ph">IEEE VR 2025</span></span>
     <div>
       <h3>Full-Body Interaction in Mixed Reality Using 3D Pose and Shape Estimation</h3>
       <p class="authors"><b>Hong Son Nguyen</b>, Andrew Chalmers, DaEun Cheong, Myoung Gon Kim, Taehyun Rhee, JungHyun Han</p>
-      <p class="venue">IEEE VR 2025 Abstracts and Workshops, Saint-Malo, France, pp. 1306–1307 <span class="badge">Poster</span></p>
-      <div class="tags"><a href="https://doi.org/10.1109/VRW66409.2025.00299">Paper</a></div>
+      <p class="venue">IEEE VR 2025 Abstracts and Workshops, Saint-Malo <span class="badge">Poster</span></p>
+      <div class="links"><a href="https://doi.org/10.1109/VRW66409.2025.00299"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg> Paper</a></div>
     </div>
-  </div>
-  <div class="pub">
-    <a class="thumb play" href="https://youtu.be/lcLjtdlc-7k"><span class="ph">Real-Time Live! demo</span><img src="https://img.youtube.com/vi/lcLjtdlc-7k/hqdefault.jpg" alt="Real-time auditorium modeling demo video" loading="lazy" onerror="this.remove()"></a>
+  </article>
+  <article class="pub card">
+    <a class="thumb play" href="https://youtu.be/lcLjtdlc-7k" aria-label="Demo video"><span class="ph">SIGGRAPH Asia 2023</span><img src="https://img.youtube.com/vi/lcLjtdlc-7k/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></a>
     <div>
       <h3>Real-time Auditorium Modeling and Visual Effects for Live Performances</h3>
       <p class="authors">Andrew Chalmers, F. Zaman, A. Stangnes, S. Finnie, <b>Hong Son Nguyen</b>, JungHyun Han, Taehyun Rhee</p>
       <p class="venue">ACM SIGGRAPH Asia 2023 Real-Time Live! <span class="badge">Live demo</span></p>
-      <div class="tags"><a href="https://doi.org/10.1145/3610539.3630250">Paper</a><a href="https://youtu.be/lcLjtdlc-7k">Demo</a></div>
+      <div class="links"><a href="https://doi.org/10.1145/3610539.3630250"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg> Paper</a><a href="https://youtu.be/lcLjtdlc-7k"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 16.5l6-4.5-6-4.5v9zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg> Video</a></div>
     </div>
-  </div>
+  </article>
 </section>
 
 <section id="experience">
   <h2>Experience</h2>
-  <div class="job">
-    <span class="when">Oct 2024 – Nov 2026</span>
-    <div>
-      <h3>AI Engineer — Iaan Software</h3>
-      <p class="where">Seoul, Korea · Real-time AR / BIM overlay for industrial sites on iOS and Android edge devices</p>
+  <ul class="tl">
+    <li>
+      <div class="head"><h3>AI Engineer · Iaan Software</h3><span class="when">Oct 2024 – Nov 2026</span></div>
+      <p class="where">Seoul, Korea · Real-time AR / BIM overlay for industrial sites on iOS and Android</p>
       <ul>
-        <li><b>Camera pose correction:</b> segmentation-based registration of BIM overlays to factory pillars at ~30 FPS on iPad Pro, with a pillar dataset collected and labeled on real construction sites.</li>
-        <li><b>Cross-modal feature matching:</b> lightweight (~660K-parameter) matcher between rendered 3D-model views and real photos, trained with contrastive losses on a self-built 153K-pair dataset; ~7× more correct matches, 3.6 px median reprojection error.</li>
-        <li><b>Edge inference:</b> latency cut from 18 ms to 11 ms (−39%) on a Snapdragon GPU via PyTorch → ONNX → Qualcomm QNN and a bit-exact graph rewrite (294 → 75 layers, zero accuracy loss); camera tracking at ~60 FPS on Galaxy Tab S9+.</li>
+        <li><b>Camera pose correction:</b> segmentation-based registration of BIM overlays to factory pillars at ~30 FPS on iPad Pro, using a pillar dataset collected on real construction sites.</li>
+        <li><b>Cross-modal feature matching:</b> ~660K-parameter matcher between rendered 3D views and real photos, trained on a self-built 153K-pair dataset; ~7× more correct matches, 3.6 px median reprojection error.</li>
+        <li><b>Edge inference:</b> latency cut from 18 ms to 11 ms (−39%) on a Snapdragon GPU via PyTorch → ONNX → Qualcomm QNN and a bit-exact graph rewrite (294 → 75 layers, zero accuracy loss).</li>
       </ul>
-    </div>
-  </div>
-  <div class="job">
-    <span class="when">Sep 2022 – Aug 2024</span>
-    <div>
-      <h3>Graduate Researcher — Media Lab, Korea University</h3>
-      <p class="where">Seoul, Korea · Real-time 3D human pose and shape estimation for AR/MR; work published in IEEE Access, CAVW, EuroXR, IEEE VR and SIGGRAPH Asia (see <a href="#publications">Publications</a>).</p>
-    </div>
-  </div>
-  <div class="job">
-    <span class="when">Aug 2021 – Dec 2021</span>
-    <div>
-      <h3>AI Engineer — Asilla, Inc.</h3>
-      <p class="where">Hanoi, Vietnam · Skeleton-based action recognition with a GCN; improved human tracking by replacing radius matching with ellipse matching.</p>
-    </div>
-  </div>
-  <div class="job">
-    <span class="when">Oct 2018 – Jul 2021</span>
-    <div>
-      <h3>Research Assistant — AICS Lab, HUST</h3>
-      <p class="where">Hanoi, Vietnam · Computer vision with 2D and 3D cameras (published work under <a href="#publications">Publications</a>). Also built a 3D face dataset (200 subjects, point clouds and 2.5D projections), customer counting via head detection and tracking (<a href="https://youtu.be/gxYN0z6g-jg">demo</a>), and a social-distancing warning system.</p>
-    </div>
-  </div>
+    </li>
+    <li>
+      <div class="head"><h3>Graduate Researcher · Media Lab, Korea University</h3><span class="when">Sep 2022 – Aug 2024</span></div>
+      <p class="where">Seoul, Korea · Real-time 3D human pose and shape estimation for AR/MR — see <a href="#publications">publications</a>.</p>
+    </li>
+    <li>
+      <div class="head"><h3>AI Engineer · Asilla, Inc.</h3><span class="when">Aug 2021 – Dec 2021</span></div>
+      <p class="where">Hanoi, Vietnam · Skeleton-based action recognition with a GCN; improved human tracking with ellipse-based matching.</p>
+    </li>
+    <li>
+      <div class="head"><h3>Research Assistant · AICS Lab, HUST</h3><span class="when">Oct 2018 – Jul 2021</span></div>
+      <p class="where">Hanoi, Vietnam · 2D and 3D camera vision. Beyond the published work: a 3D face dataset (200 subjects), customer counting via head detection and tracking (<a href="https://youtu.be/gxYN0z6g-jg">video</a>), and a social-distancing warning system.</p>
+    </li>
+  </ul>
 </section>
 
 <section id="education">
   <h2>Education</h2>
-  <div class="job">
-    <span class="when">Sep 2022 – Aug 2024</span>
-    <div>
-      <h3>M.S. in Computer Science — Korea University, Seoul</h3>
-      <p class="where">GPA 4.19 / 4.5 · Full scholarship, Hyundai Motor Chung Mong-Koo Foundation</p>
-      <p class="where">Thesis: 3D Human Pose Estimation and Its AR Application · Advisor: Prof. JungHyun Han</p>
-    </div>
-  </div>
-  <div class="job">
-    <span class="when">2016 – 2021</span>
-    <div>
-      <h3>Engineer's Degree (5-year) in Electronics &amp; Telecommunications — HUST, Hanoi</h3>
+  <ul class="tl">
+    <li>
+      <div class="head"><h3>M.S. in Computer Science · Korea University</h3><span class="when">Sep 2022 – Aug 2024</span></div>
+      <p class="where">GPA 4.19 / 4.5 · Thesis: 3D Human Pose Estimation and Its AR Application · Advisor: Prof. JungHyun Han</p>
+    </li>
+    <li>
+      <div class="head"><h3>Engineer's Degree (5-year) in Electronics &amp; Telecommunications · HUST</h3><span class="when">2016 – 2021</span></div>
       <p class="where">Hanoi University of Science and Technology · Advanced Program · GPA 3.21 / 4.0</p>
-    </div>
-  </div>
+    </li>
+  </ul>
 </section>
 
 <section id="skills">
   <h2>Skills</h2>
-  <dl class="skills">
-    <dt>Perception &amp; 3D vision</dt><dd>3D human pose &amp; shape (SMPL), human mesh recovery, keypoints, object detection, segmentation, tracking, optical flow, feature matching, point clouds, motion capture, action recognition (GCN)</dd>
-    <dt>Efficient &amp; edge AI</dt><dd>Quantization (FP16 / INT8), model-graph optimization, ONNX / ONNX Runtime, TensorFlow Lite, Qualcomm QNN / QAIRT SDK (Adreno GPU, Hexagon NPU)</dd>
-    <dt>Programming &amp; tools</dt><dd>Python, PyTorch, OpenCV; C#; C++ and Swift (basic); Git, Linux, Ceres Solver, pyrender / trimesh</dd>
-    <dt>AR / MR &amp; graphics</dt><dd>Unity, iOS / ARKit, real-time rendering, 3D geometry</dd>
-    <dt>Languages</dt><dd>English (IELTS 6.5, TOEIC 930), Vietnamese (native)</dd>
-  </dl>
+  <div class="skills card" style="padding:20px">
+    <div class="row"><span class="k">Perception &amp; 3D vision</span><div class="chips"><span>3D human pose &amp; shape (SMPL)</span><span>Human mesh recovery</span><span>Object detection</span><span>Segmentation</span><span>Tracking</span><span>Optical flow</span><span>Feature matching</span><span>Point clouds</span><span>Motion capture</span><span>Action recognition (GCN)</span></div></div>
+    <div class="row"><span class="k">Efficient &amp; edge AI</span><div class="chips"><span>FP16 / INT8 quantization</span><span>Graph optimization</span><span>ONNX Runtime</span><span>TensorFlow Lite</span><span>Qualcomm QNN / QAIRT</span></div></div>
+    <div class="row"><span class="k">Programming &amp; tools</span><div class="chips"><span>Python</span><span>PyTorch</span><span>OpenCV</span><span>C#</span><span>C++ (basic)</span><span>Swift (basic)</span><span>Git</span><span>Linux</span><span>Ceres Solver</span></div></div>
+    <div class="row"><span class="k">AR / MR &amp; graphics</span><div class="chips"><span>Unity</span><span>iOS / ARKit</span><span>Real-time rendering</span><span>3D geometry</span></div></div>
+    <div class="row"><span class="k">Languages</span><div class="chips"><span>English (IELTS 6.5, TOEIC 930)</span><span>Vietnamese (native)</span></div></div>
+  </div>
 </section>
 
 <section id="awards">
-  <h2>Awards</h2>
-  <ul class="plain">
-    <li>Top-10 selection, exchange-course scholarship “Computer and Communication Networks”, University of Würzburg, Germany (2020).</li>
+  <h2>Awards &amp; scholarships</h2>
+  <ul class="awards">
+    <li class="card"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg><span><b>Full Scholarship, M.S. in Computer Science</b> — Hyundai Motor Chung Mong-Koo Foundation</span><span class="yr">2022</span></li>
+    <li class="card"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg><span><b>Top-10 selection, exchange-course scholarship</b> “Computer and Communication Networks”, University of Würzburg, Germany</span><span class="yr">2020</span></li>
   </ul>
 </section>
 </main>
 
-<footer><div class="wrap">© Nguyen Hong Son · <a href="mailto:nguyenhongson303@gmail.com">nguyenhongson303@gmail.com</a></div></footer>
+<footer>© Nguyen Hong Son · Last updated December 2026</footer>
 </body>
 </html>
